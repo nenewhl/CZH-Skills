@@ -1,0 +1,4 @@
+interface:
+  display_name: "CZH Skills"
+  short_description: "CZH m6A research writing and figure skills"
+  default_prompt: "Use $czh-skills to write, polish, or draw a CZH-style m6A Arabidopsis research artifact."

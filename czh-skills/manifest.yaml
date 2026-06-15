@@ -1,0 +1,35 @@
+name: czh-skills
+description: >
+  Declarative router for CZH Skills. SKILL.md loads the core layer first, then
+  selects task fragments and on-demand references for Arabidopsis m6A writing,
+  figures, mechanism extraction, methods, and review.
+
+always_load:
+  - static/core/stance.md
+  - static/core/workflow.md
+
+axes:
+  task:
+    detect: |
+      Select the user's requested task. Multiple values are allowed only when
+      the request genuinely combines outputs, such as writing a graphical
+      abstract legend and drawing the schematic.
+    values:
+      writing:    static/fragments/task/writing.md
+      figure:     static/fragments/task/figure.md
+      mechanism:  static/fragments/task/mechanism.md
+      protocol:   static/fragments/task/protocol.md
+      review:     static/fragments/task/review.md
+    default: writing
+    multi: true
+
+references:
+  on_demand:
+    - condition: need CZH thesis/report research scope, central claims, chapter logic, terminology, or biological model
+      path: references/czh-research-map.md
+    - condition: create, revise, audit, or prompt a mechanism schematic, graphical abstract, slide figure, or manuscript figure
+      path: references/czh-figure-style.md
+    - condition: write or clean experimental methods, protocol descriptions, technical workflow diagrams, or materials/methods sections
+      path: references/czh-methods-map.md
+    - condition: convert Chinese thesis/report prose into Nature-style English or improve Chinese academic prose
+      path: references/czh-writing-style.md
